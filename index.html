@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#6366f1" />
+  <title>Friends</title>
+  <meta name="description" content="A simple, offline friends & contact keeper." />
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+
+  <!-- iOS add-to-home-screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Friends" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="appbar">
+    <h1>Friends</h1>
+    <button id="addBtn" class="icon-btn" aria-label="Add friend">＋</button>
+  </header>
+
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search friends…" autocomplete="off" />
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-filter="all">All</button>
+    <button class="tab" data-filter="overdue">Reach out</button>
+    <button class="tab" data-filter="birthdays">Birthdays</button>
+  </nav>
+
+  <main id="list" class="list" aria-live="polite"></main>
+
+  <p id="empty" class="empty hidden">No friends yet. Tap ＋ to add one.</p>
+
+  <footer class="footer">
+    <button id="exportBtn" class="link-btn">Export</button>
+    <button id="importBtn" class="link-btn">Import</button>
+    <input id="importFile" type="file" accept="application/json" hidden />
+    <span id="installHint" class="hint hidden">Tap Share → “Add to Home Screen” to install.</span>
+  </footer>
+
+  <!-- Editor sheet -->
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-backdrop" data-close></div>
+    <form id="form" class="sheet-card">
+      <div class="sheet-head">
+        <button type="button" class="link-btn" data-close>Cancel</button>
+        <h2 id="sheetTitle">New friend</h2>
+        <button type="submit" class="link-btn strong">Save</button>
+      </div>
+      <input type="hidden" name="id" />
+      <label>Name<input name="name" required maxlength="80" placeholder="Jane Doe" /></label>
+      <label>Phone<input name="phone" type="tel" maxlength="40" placeholder="Optional" /></label>
+      <label>Birthday<input name="birthday" type="date" /></label>
+      <label>Keep in touch every
+        <select name="cadence">
+          <option value="0">No reminder</option>
+          <option value="7">Week</option>
+          <option value="14">2 weeks</option>
+          <option value="30" selected>Month</option>
+          <option value="90">3 months</option>
+          <option value="180">6 months</option>
+        </select>
+      </label>
+      <label>Notes<textarea name="notes" rows="3" maxlength="500" placeholder="How you met, shared interests…"></textarea></label>
+      <button type="button" id="deleteBtn" class="danger-btn hidden">Delete friend</button>
+    </form>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
